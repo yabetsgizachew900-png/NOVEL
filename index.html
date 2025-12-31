@@ -1,0 +1,104 @@
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vesper's Veil</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,200..900;1,200..900&family=Inter:wght@100..900&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Cinzel+Decorative:wght@400;700;900&display=swap" rel="stylesheet">
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              serif: ['Crimson Pro', 'serif'],
+              sans: ['Inter', 'sans-serif'],
+              mono: ['JetBrains Mono', 'monospace'],
+              display: ['Cinzel Decorative', 'serif'],
+            },
+            colors: {
+              'system-gold': '#ffd700',
+              'system-blue': '#00d2ff',
+              'void-black': '#020203',
+              'night-obsidian': '#0a0a0c',
+            },
+            animation: {
+              'spin-slow': 'spin 8s linear infinite',
+              'reverse-spin': 'reverse-spin 4s linear infinite',
+              'pulse-glow': 'pulse-glow 3s ease-in-out infinite',
+            },
+            keyframes: {
+              'reverse-spin': {
+                from: { transform: 'rotate(0deg)' },
+                to: { transform: 'rotate(-360deg)' },
+              },
+              'pulse-glow': {
+                '0%, 100%': { opacity: '0.4', filter: 'brightness(1)' },
+                '50%': { opacity: '1', filter: 'brightness(1.5)' },
+              }
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      ::-webkit-scrollbar {
+        width: 4px;
+      }
+      ::-webkit-scrollbar-track {
+        background: rgba(0,0,0,0.5);
+      }
+      ::-webkit-scrollbar-thumb {
+        background: linear-gradient(to bottom, #00d2ff, #ffd700);
+        border-radius: 10px;
+      }
+      body {
+        cursor: crosshair;
+        background-color: #020203;
+        overflow: hidden;
+      }
+      .cinematic-vignette {
+        pointer-events: none;
+        position: fixed;
+        inset: 0;
+        box-shadow: inset 0 0 200px rgba(0,0,0,1);
+        z-index: 50;
+      }
+      .text-glow-blue {
+        text-shadow: 0 0 10px rgba(0, 210, 255, 0.4);
+      }
+      .text-glow-gold {
+        text-shadow: 0 0 10px rgba(255, 215, 0, 0.4);
+      }
+      .system-gradient-border {
+        position: relative;
+        background: #0a0a0c;
+      }
+      .system-gradient-border::before {
+        content: "";
+        position: absolute;
+        inset: -1px;
+        background: linear-gradient(45deg, #00d2ff, transparent, #ffd700);
+        z-index: -1;
+        opacity: 0.3;
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "react": "https://esm.sh/react@^19.2.3",
+    "@google/genai": "https://esm.sh/@google/genai@^1.34.0",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/"
+  }
+}
+</script>
+</head>
+  <body class="selection:bg-system-blue/30 selection:text-white">
+    <div class="cinematic-vignette"></div>
+    <div id="root"></div>
+  </body>
+</html>
